@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: colpobi
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app_colpobi_a_televerser:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        value: VotreMotDePasseAdmin123
+      - key: PYTHON_VERSION
+        value: 3.11.9
